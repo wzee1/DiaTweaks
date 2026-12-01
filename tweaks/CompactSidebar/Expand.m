@@ -50,7 +50,7 @@ static NSView *DPFloatInner(NSView *host) {
 // so while the strip shows, Dia waits as it does after the user closed the sidebar there.
 - (void)holdDiaBack {
     NSViewController *controller = self.host.window.contentViewController;
-    BOOL *suppress = DPIsKind(controller, DPDiaWindowController) ? DPIvar(controller, "suppressSidebarHoverUntilPointerLeavesRevealRegion") : NULL;
+    BOOL *suppress = DPIsKind(controller, DPDiaWindowViewController) ? DPIvar(controller, "suppressSidebarHoverUntilPointerLeavesRevealRegion") : NULL;
     if (suppress && DPStripOn(self.host)) *suppress = YES;
 }
 

@@ -154,5 +154,5 @@ void DPInstallCompactHeader(void) {
     DPHook(DPDiaToolbar, @selector(setAlphaValue:), (IMP)DPBar_setAlphaValue);
     DPHook(DPDiaSidebarHeader, @selector(layout), (IMP)DPHeader_layout);
     DPHook(DPDiaFloatingSidebar, @selector(hitTest:), (IMP)DPFloat_hitTest);
-    DPHook(DPDiaSidebarRoot, @selector(hitTest:), (IMP)DPRoot_hitTest);
+    DPHook(DPDiaSidebarContainerRoot, @selector(hitTest:), (IMP)DPRoot_hitTest);
 }

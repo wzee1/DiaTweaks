@@ -25,7 +25,7 @@ static void DPApplyCompactSidebar(DPPatch *patch) {
 // Only a sidebar that Auto-Hide Tabs hides changes; one docked beside the page, or tabs at the top, pass.
 static NSString *DPVerifyCompactSidebar(DPPatch *patch) {
     NSMutableArray<NSView *> *hosts = [NSMutableArray new];
-    for (NSView *root in DPFindViews(DPDiaSidebarRoot)) {
+    for (NSView *root in DPFindViews(DPDiaSidebarContainerRoot)) {
         NSView *host = DPHostIn(root.window);
         if (host && ![hosts containsObject:host]) [hosts addObject:host];
     }
@@ -68,7 +68,7 @@ DP_PATCH(DPCompactSidebar) {
     .symbol = @"sidebar.squares.left sidebar.left",
     .tint = @"systemTealColor",
     .section = @"Sidebar & Tab Bar",
-    .classes = DPClasses(DPDiaWindowController, DPDiaFloatingSidebar, DPDiaSidebarRoot, DPDiaSidebarController, DPDiaSidebarHeader,
+    .classes = DPClasses(DPDiaWindowViewController, DPDiaFloatingSidebar, DPDiaSidebarContainerRoot, DPDiaSidebarController, DPDiaSidebarHeader,
                          DPDiaTrafficLights, DPDiaContentContainer, DPDiaContentPane, DPDiaToolbar, DPDiaAddressField, DPDiaCallbackMenuItem, DPDiaTabListLayout,
                          DPDiaHoverableControl, DPDiaShadowView, DPDiaPopoverBackground, DPDiaLibraryCell, DPDiaDownloadsButton),
     .install = DPInstallCompactSidebar,

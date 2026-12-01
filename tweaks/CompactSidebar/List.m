@@ -8,7 +8,7 @@ static const CGFloat DPListInset = 6;  // From the window's top, as the tabs are
 static const CGFloat DPFirstRowInset = 6;  // Dia's room over the first row, which would leave it below the page's top.
 static BOOL DPPlacingList;
 
-static BOOL DPIsList(NSView *view) { return DPIsKind(view, DPDiaFlippedView) && DPIsKind(view.superview, DPDiaSidebarRoot); }
+static BOOL DPIsList(NSView *view) { return DPIsKind(view, DPDiaFlippedView) && DPIsKind(view.superview, DPDiaSidebarContainerRoot); }
 
 NSView *DPListIn(NSWindow *window) { return DPSubview(DPSidebarRootIn(window), DPDiaFlippedView); }
 

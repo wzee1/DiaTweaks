@@ -19,7 +19,7 @@ NSView *DPSidebarRootIn(NSWindow *window) {
 
 // Right around it, or around the view Dia wraps it in for its rounded corners.
 static NSView *DPFloatAround(NSView *root) {
-    if (!DPIsKind(root, DPDiaSidebarRoot)) return nil;
+    if (!DPIsKind(root, DPDiaSidebarContainerRoot)) return nil;
     NSView *around = DPIsKind(root.superview, DPDiaFloatingSidebar) ? root.superview : root.superview.superview;
     return DPIsKind(around, DPDiaFloatingSidebar) ? around : nil;
 }
@@ -106,7 +106,7 @@ static NSRect DPPlusZero(NSRect r) { return NSMakeRect(r.origin.x + 0.0, r.origi
 
 static void DPDiaAsked(NSView *host, NSRect frame) {
     [DPHosts addObject:host];
-    if (DPIsKind(host, DPDiaSidebarRoot)) [DPRoots addObject:host];
+    if (DPIsKind(host, DPDiaSidebarContainerRoot)) [DPRoots addObject:host];
     DPSet(host, &DPDiaFrameKey, @(DPPlusZero(frame)));
 }
 
@@ -180,10 +180,10 @@ void DPInstallCompactFrames(void) {
     DPHook(DPDiaFloatingSidebar, @selector(setFrameOrigin:), (IMP)DPFloat_setFrameOrigin);
     DPHook(DPDiaFloatingSidebar, @selector(setFrameSize:), (IMP)DPFloat_setFrameSize);
     DPHook(DPDiaFloatingSidebar, @selector(setHidden:), (IMP)DPFloat_setHidden);
-    DPHook(DPDiaSidebarRoot, @selector(setFrame:), (IMP)DPRoot_setFrame);
-    DPHook(DPDiaSidebarRoot, @selector(setFrameOrigin:), (IMP)DPRoot_setFrameOrigin);
-    DPHook(DPDiaSidebarRoot, @selector(setFrameSize:), (IMP)DPRoot_setFrameSize);
-    DPHook(DPDiaSidebarRoot, @selector(setHidden:), (IMP)DPRoot_setHidden);
+    DPHook(DPDiaSidebarContainerRoot, @selector(setFrame:), (IMP)DPRoot_setFrame);
+    DPHook(DPDiaSidebarContainerRoot, @selector(setFrameOrigin:), (IMP)DPRoot_setFrameOrigin);
+    DPHook(DPDiaSidebarContainerRoot, @selector(setFrameSize:), (IMP)DPRoot_setFrameSize);
+    DPHook(DPDiaSidebarContainerRoot, @selector(setHidden:), (IMP)DPRoot_setHidden);
     DPHook(DPDiaFloatingSidebar, @selector(viewDidMoveToWindow), (IMP)DPFloat_viewDidMoveToWindow);
-    DPHook(DPDiaSidebarRoot, @selector(viewDidMoveToWindow), (IMP)DPRoot_viewDidMoveToWindow);
+    DPHook(DPDiaSidebarContainerRoot, @selector(viewDidMoveToWindow), (IMP)DPRoot_viewDidMoveToWindow);
 }
