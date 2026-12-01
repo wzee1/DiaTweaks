@@ -1,3 +1,99 @@
 {
-  "tweaks": []
+  "tweaks": [
+    {
+      "id": "CompactSidebar",
+      "files": [
+        "CompactSidebar/Backdrop.m",
+        "CompactSidebar/Chrome.m",
+        "CompactSidebar/CompactSidebar.h",
+        "CompactSidebar/CompactSidebar.m",
+        "CompactSidebar/Downloads.m",
+        "CompactSidebar/Expand.m",
+        "CompactSidebar/Folders.m",
+        "CompactSidebar/Frames.m",
+        "CompactSidebar/FullScreen.m",
+        "CompactSidebar/Header.m",
+        "CompactSidebar/HeaderClash.m",
+        "CompactSidebar/HideToolbarToo.m",
+        "CompactSidebar/Hover.m",
+        "CompactSidebar/List.m",
+        "CompactSidebar/Page.m",
+        "CompactSidebar/Reveal.m",
+        "CompactSidebar/Rows.m",
+        "CompactSidebar/Shortcut.m",
+        "CompactSidebar/Tooltip.m"
+      ],
+      "patches": [
+        {
+          "key": "compactSidebar",
+          "title": "Compact Sidebar",
+          "detail": "Shrink the sidebar to a strip of icons under a full-width toolbar, like Zen. Point at the strip to open the whole sidebar over the page; ⌘S hides it completely.",
+          "symbol": "sidebar.squares.left sidebar.left",
+          "tint": "systemTealColor",
+          "section": "Sidebar & Tab Bar",
+          "defaultOn": false,
+          "experimental": false,
+          "requires": null,
+          "disabledBy": null,
+          "coveredBy": null,
+          "relaunch": false
+        },
+        {
+          "key": "compactSidebarHidesToolbar",
+          "title": "Hide Toolbar with ⌘S",
+          "detail": "⌘S hides the toolbar along with the strip, and brings both back.",
+          "symbol": "menubar.arrow.up.rectangle",
+          "tint": "systemTealColor",
+          "section": null,
+          "defaultOn": false,
+          "experimental": false,
+          "requires": "compactSidebar",
+          "disabledBy": null,
+          "coveredBy": null,
+          "relaunch": false
+        },
+        {
+          "key": "compactSidebarOpenOnHover",
+          "title": "Open Sidebar on Hover",
+          "detail": "Open the whole sidebar over the page while the pointer is on the strip.",
+          "symbol": "cursorarrow.rays",
+          "tint": "systemTealColor",
+          "section": null,
+          "defaultOn": true,
+          "experimental": false,
+          "requires": "compactSidebar",
+          "disabledBy": null,
+          "coveredBy": null,
+          "relaunch": false
+        }
+      ]
+    },
+    {
+      "id": "HomeButton",
+      "files": [
+        "HomeButton/Button.m",
+        "HomeButton/HomeButton.h",
+        "HomeButton/HomeButton.m",
+        "HomeButton/HomePage.m",
+        "HomeButton/Settings.m",
+        "HomeButton/Tooltip.m"
+      ],
+      "patches": [
+        {
+          "key": "homeButton",
+          "title": "Home Button",
+          "detail": "Add a house after the reload button that opens your home page in the current tab.",
+          "symbol": "house.fill",
+          "tint": "systemBlueColor",
+          "section": "Toolbar Items",
+          "defaultOn": false,
+          "experimental": false,
+          "requires": null,
+          "disabledBy": "hideToolbar",
+          "coveredBy": null,
+          "relaunch": false
+        }
+      ]
+    }
+  ]
 }
